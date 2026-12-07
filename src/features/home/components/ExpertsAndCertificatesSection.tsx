@@ -51,8 +51,8 @@ export function ExpertsAndCertificatesSection() {
           ))}
         </div>
 
-        <div className="glass-panel-dark mt-16 rounded-[2rem] p-8">
-          <div className="flex flex-col items-center justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row">
+        <div className="glass-panel-dark mt-14 rounded-[2rem] p-5 sm:mt-16 sm:p-8">
+          <div className="flex flex-col items-center justify-between gap-4 border-b border-white/15 pb-6 text-center sm:flex-row sm:text-start">
             <div>
               <p className="font-script text-lg text-[#d6a757]">
                 {t.home2.verifiedSafety}

@@ -137,52 +137,47 @@ export function OverlappingWaveServices() {
 
   return (
     <>
-      {/* 3 Overlapping Glass Pods (index-4.html mt-negative band) */}
-      <section className="relative z-20 -mt-20 pb-12 sm:-mt-24">
+      {/* 3 Overlapping Glass Pods (index-4.html mt-negative band on md+, clean stack on mobile) */}
+      <section className="relative z-20 mt-6 pb-12 sm:-mt-16 md:-mt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
             {ui.cards.map((card, idx) => {
               const Icon = ICONS[idx];
               const isCenterDark = idx === 1;
               return (
                 <div
                   key={card.title}
-                  className={`rounded-[2rem] p-8 text-center transition duration-300 hover:-translate-y-2 ${
-                    isCenterDark
+                  className={`rounded-[2rem] p-6 text-center transition duration-300 hover:-translate-y-2 sm:p-8 ${isCenterDark
                       ? "bg-[#1b2914] text-white shadow-2xl ring-1 ring-[#c89b3c]/40"
                       : "glass-teal"
-                  }`}
+                    }`}
                 >
                   <div
-                    className={`mx-auto grid h-16 w-16 place-items-center rounded-2xl ${
-                      isCenterDark
+                    className={`mx-auto grid h-16 w-16 place-items-center rounded-2xl ${isCenterDark
                         ? "bg-[#c89b3c] text-[#12180e]"
                         : "bg-[#4c7c29]/15 text-[#4c7c29] dark:bg-[#c89b3c]/20 dark:text-[#e0b455]"
-                    }`}
+                      }`}
                   >
                     <Icon className="h-8 w-8" />
                   </div>
                   <h3
-                    className={`mt-5 text-xl font-extrabold ${
-                      isCenterDark ? "text-white" : "text-ink"
-                    }`}
+                    className={`mt-5 text-xl font-extrabold ${isCenterDark ? "text-white" : "text-ink"
+                      }`}
                   >
                     {card.title}
                   </h3>
                   <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      isCenterDark ? "text-white/80" : "text-body"
-                    }`}
+                    className={`mt-3 text-sm leading-relaxed ${isCenterDark ? "text-white/80" : "text-body"
+                      }`}
                   >
                     {card.desc}
                   </p>
                   <Link
                     href="/services"
-                    className={`mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider ${
-                      isCenterDark
+                    className={`mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider ${isCenterDark
                         ? "text-[#e0b455] hover:text-white"
                         : "text-[#4c7c29] dark:text-[#e0b455]"
-                    }`}
+                      }`}
                   >
                     <span>{ui.moreLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />

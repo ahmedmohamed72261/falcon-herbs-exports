@@ -59,7 +59,7 @@ export function SiteHeader() {
   return (
     <>
       <div className="border-b border-white/10 bg-[#12180e] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:gap-4 sm:px-6 sm:py-2 sm:text-xs lg:px-8">
           <div className="flex items-center gap-4">
             <a
               href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
@@ -85,11 +85,11 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="pointer-events-none sticky top-0 z-50 mx-auto max-w-7xl px-3 pt-2.5 sm:px-6 lg:px-8">
-        <nav className="pointer-events-auto relative rounded-full border border-white/75 bg-white/75 px-4 py-2.5 shadow-[0_14px_45px_rgba(18,24,14,0.1)] backdrop-blur-2xl transition-colors dark:border-white/15 dark:bg-[#192112]/82 dark:shadow-[0_18px_50px_rgba(0,0,0,0.48)] sm:px-6">
-          <div className="flex items-center justify-between gap-4">
-            <Link href="/" className="flex shrink-0 items-center gap-2.5">
-              <div className="relative h-9 w-12 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-2 ring-[#c89b3c]/60 sm:h-10 sm:w-14">
+      <header className="pointer-events-none sticky top-0 z-50 mx-auto max-w-7xl px-2.5 pt-2 sm:px-6 sm:pt-2.5 lg:px-8">
+        <nav className="pointer-events-auto relative rounded-full border border-white/75 bg-white/75 px-3 py-2 shadow-[0_14px_45px_rgba(18,24,14,0.1)] backdrop-blur-2xl transition-colors dark:border-white/15 dark:bg-[#192112]/82 dark:shadow-[0_18px_50px_rgba(0,0,0,0.48)] sm:px-6 sm:py-2.5">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
+            <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
+              <div className="relative h-8 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 ring-2 ring-[#c89b3c]/60 sm:h-10 sm:w-14">
                 <Image
                   src="/images/falcon-herbs-logo.jpg"
                   alt="Falcon Herbs Logo"
@@ -98,8 +98,8 @@ export function SiteHeader() {
                   priority
                 />
               </div>
-              <div className="text-start">
-                <span className="block whitespace-nowrap text-sm font-black tracking-tight text-ink sm:text-base dark:text-white">
+              <div className="min-w-0 text-start">
+                <span className="block truncate whitespace-nowrap text-xs font-black tracking-tight text-ink min-[380px]:text-sm sm:text-base dark:text-white">
                   {t.brandName}
                 </span>
                 <span className="hidden whitespace-nowrap font-script text-[11px] text-[#4c7c29] sm:block dark:text-[#e0b455]">
@@ -163,7 +163,7 @@ export function SiteHeader() {
               </Link>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2 lg:hidden">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
               <LanguageDropdown />
               <button
                 type="button"

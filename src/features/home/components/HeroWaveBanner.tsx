@@ -181,7 +181,7 @@ export function HeroWaveBanner() {
   const labels = TELEMETRY_LABELS[language] ?? TELEMETRY_LABELS.en;
 
   return (
-    <section className="relative -mt-[76px] overflow-hidden bg-[#12180e] pb-32 pt-[116px] text-white sm:pb-40 sm:pt-[132px]">
+    <section className="relative -mt-[76px] overflow-hidden bg-[#12180e] pb-24 pt-[108px] text-white sm:pb-36 sm:pt-[132px]">
       {/* Cinema Backdrop + Warm Olive Forest & Antique Brass Radial Glow */}
       <div className="pointer-events-none absolute inset-0">
         {BG_SCENES.map((src, idx) => (
@@ -238,68 +238,102 @@ export function HeroWaveBanner() {
           </div>
 
           {/* Centered Hero Content */}
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="flex min-h-[250px] flex-col items-center justify-center sm:min-h-[275px] lg:min-h-[285px]">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#c89b3c]/45 bg-[#c89b3c]/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#f0d084] backdrop-blur-xl">
-                <Award className="h-3.5 w-3.5 text-[#c89b3c]" />
-                {current.badge}
+          <div className="mx-auto w-full max-w-4xl text-center">
+            <div className="flex min-h-[195px] flex-col items-center justify-center sm:min-h-[265px] lg:min-h-[285px]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#c89b3c]/45 bg-[#c89b3c]/15 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#f0d084] backdrop-blur-xl sm:px-4 sm:text-xs sm:tracking-[0.18em]">
+                <Award className="h-3.5 w-3.5 shrink-0 text-[#c89b3c]" />
+                <span>{current.badge}</span>
               </span>
 
-              <h1 className="mt-5 font-display text-3xl font-bold uppercase leading-[1.14] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
+              <h1 className="mt-5 font-display text-3xl font-bold uppercase leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]">
                 <span className="block">{current.headlineTop}</span>
                 <span className="mt-1.5 block bg-gradient-to-r from-[#f0d084] via-[#c89b3c] to-[#fbbf24] bg-clip-text text-transparent">
                   {current.headlineGold}
                 </span>
               </h1>
 
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
                 {current.sub}
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 sm:flex-row sm:gap-4">
               <Link
                 href={current.href}
-                className="inline-flex items-center gap-2 rounded-full bg-[#c89b3c] px-7 py-3.5 text-sm font-black text-[#12180e] shadow-[0_14px_34px_rgba(200,155,60,0.35)] transition hover:-translate-y-0.5 hover:bg-[#e0b455]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c89b3c] px-7 py-3.5 text-sm font-black text-[#12180e] shadow-[0_14px_34px_rgba(200,155,60,0.35)] transition hover:-translate-y-0.5 hover:bg-[#e0b455] sm:w-auto"
               >
                 <span>{current.cta}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
               >
                 <Globe2 className="h-4 w-4 text-[#e0b455]" />
                 <span>{t.getQuote}</span>
               </Link>
             </div>
 
+            {/* Mobile & Tablet 2-Card Botanical Preview Strip */}
+            <div className="mx-auto mt-7 grid max-w-md grid-cols-2 gap-3 xl:hidden">
+              <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/[0.08] p-1.5 backdrop-blur-xl">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                  <Image
+                    src="/images/ai/about-inset.jpg"
+                    alt={labels.leftFrame}
+                    fill
+                    sizes="(max-width: 768px) 45vw, 220px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12180e]/85 via-transparent to-transparent" />
+                  <span className="absolute inset-x-0 bottom-2 px-2 text-[11px] font-extrabold text-[#f0d084]">
+                    {labels.leftFrame}
+                  </span>
+                </div>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-white/20 bg-white/[0.08] p-1.5 backdrop-blur-xl">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                  <Image
+                    src="/images/categories/Dried_Flowers.png"
+                    alt={labels.rightFrame}
+                    fill
+                    sizes="(max-width: 768px) 45vw, 220px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12180e]/85 via-transparent to-transparent" />
+                  <span className="absolute inset-x-0 bottom-2 px-2 text-[11px] font-extrabold text-[#f0d084]">
+                    {labels.rightFrame}
+                  </span>
+                </div>
+              </div>
+            </div>
+
             {/* Unified Centered Telemetry & Certifications Frosted Dock */}
-            <div className="mx-auto mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-5 rounded-3xl border border-white/20 bg-white/[0.08] px-6 py-3.5 shadow-2xl backdrop-blur-2xl sm:justify-between">
-              <div className="flex items-center gap-5">
-                <div className="text-start">
-                  <span className="font-display text-xl font-bold text-[#e0b455]">
+            <div className="mx-auto mt-7 flex max-w-2xl flex-col items-center justify-between gap-4 rounded-3xl border border-white/20 bg-white/[0.08] px-4 py-4 shadow-2xl backdrop-blur-2xl sm:mt-10 sm:flex-row sm:gap-5 sm:px-6 sm:py-3.5">
+              <div className="grid w-full grid-cols-3 divide-x divide-white/15 rtl:divide-x-reverse sm:flex sm:w-auto sm:items-center sm:gap-5 sm:divide-x-0">
+                <div className="text-center sm:text-start">
+                  <span className="block font-display text-lg font-bold text-[#e0b455] sm:inline sm:text-xl">
                     51+
                   </span>
-                  <span className="ms-1.5 text-[11px] font-bold text-white/80">
+                  <span className="mt-0.5 block text-[10px] font-bold text-white/80 sm:ms-1.5 sm:mt-0 sm:inline sm:text-[11px]">
                     {labels.vars}
                   </span>
                 </div>
-                <span className="h-5 w-px bg-white/15" />
-                <div className="text-start">
-                  <span className="font-display text-xl font-bold text-[#e0b455]">
+                <span className="hidden h-5 w-px bg-white/15 sm:block" />
+                <div className="text-center sm:text-start">
+                  <span className="block font-display text-lg font-bold text-[#e0b455] sm:inline sm:text-xl">
                     99.5%
                   </span>
-                  <span className="ms-1.5 text-[11px] font-bold text-white/80">
+                  <span className="mt-0.5 block text-[10px] font-bold text-white/80 sm:ms-1.5 sm:mt-0 sm:inline sm:text-[11px]">
                     {labels.purity}
                   </span>
                 </div>
-                <span className="h-5 w-px bg-white/15" />
-                <div className="text-start">
-                  <span className="font-display text-xl font-bold text-[#e0b455]">
+                <span className="hidden h-5 w-px bg-white/15 sm:block" />
+                <div className="text-center sm:text-start">
+                  <span className="block font-display text-lg font-bold text-[#e0b455] sm:inline sm:text-xl">
                     45+
                   </span>
-                  <span className="ms-1.5 text-[11px] font-bold text-white/80">
+                  <span className="mt-0.5 block text-[10px] font-bold text-white/80 sm:ms-1.5 sm:mt-0 sm:inline sm:text-[11px]">
                     {labels.ports}
                   </span>
                 </div>
@@ -307,7 +341,7 @@ export function HeroWaveBanner() {
 
               <Link
                 href="/certificates"
-                className="flex items-center gap-2 border-s border-white/15 ps-4"
+                className="flex items-center gap-2 border-t border-white/15 pt-3 sm:border-s sm:border-t-0 sm:ps-4 sm:pt-0"
               >
                 <ShieldCheck className="h-4 w-4 text-[#c89b3c]" />
                 <div className="flex items-center -space-x-1.5 rtl:space-x-reverse">

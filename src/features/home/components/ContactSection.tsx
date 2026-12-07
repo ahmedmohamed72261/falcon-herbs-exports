@@ -9,10 +9,10 @@ export function ContactSection() {
   const { t } = usePreferences();
 
   return (
-    <section id="contact" className="bg-[#f6f4ee] py-20 lg:py-24 dark:bg-[#08140d]">
+    <section id="contact" className="py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="glass-panel rounded-[2rem] p-8 sm:p-10 lg:col-span-7">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="glass-panel rounded-[2rem] p-6 sm:p-10 lg:col-span-7">
             <span className="eyebrow">{t.home1.contactSub}</span>
             <h2 className="mt-4 text-3xl font-black text-[#102116] sm:text-4xl dark:text-[#f8f1dc]">
               {t.home1.contactTitle}
