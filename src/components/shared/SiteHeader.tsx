@@ -22,6 +22,7 @@ import {
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const { language, theme, toggleTheme, t } = usePreferences();
 
   const navItems = [
@@ -194,34 +195,98 @@ export function SiteHeader() {
           </div>
 
           {mobileOpen && (
-            <div className="absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-3xl border border-white/20 bg-[#192112]/95 p-5 text-white shadow-2xl backdrop-blur-2xl lg:hidden">
+            <div className="absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100vh-6.5rem)] overflow-y-auto rounded-3xl border border-white/20 bg-[#151d10]/95 p-4 text-white shadow-2xl backdrop-blur-2xl sm:p-5 lg:hidden">
               <div className="space-y-1">
-                {navItems.map((item) => (
-                  <div key={item.href + item.label}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="block rounded-xl px-3.5 py-2 text-base font-bold text-white hover:bg-white/10 hover:text-[#e0b455]"
+                {navItems.map((item) => {
+                  const hasChildren = Boolean(item.children?.length);
+                  const isExpanded = expandedGroup === item.label;
+
+                  if (!hasChildren) {
+                    return (
+                      <Link
+                        key={item.href + item.label}
+                        href={item.href}
+                        onClick={() => {
+                          setMobileOpen(false);
+                          setExpandedGroup(null);
+                        }}
+                        className="block rounded-xl px-3.5 py-2.5 text-sm font-bold text-white transition hover:bg-white/10 hover:text-[#e0b455]"
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={item.href + item.label}
+                      className="rounded-2xl transition-colors"
                     >
-                      {item.label}
-                    </Link>
-                    {item.children && (
-                      <div className="ms-4 space-y-1 border-s-2 border-[#c89b3c]/35 ps-3">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block py-1.5 text-sm font-medium text-white/80 hover:text-[#e0b455]"
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
+                      <div className="flex items-center justify-between gap-2 rounded-xl px-3.5 py-1.5 hover:bg-white/10">
+                        <Link
+                          href={item.href}
+                          onClick={() => {
+                            setMobileOpen(false);
+                            setExpandedGroup(null);
+                          }}
+                          className="flex-1 py-1 text-sm font-bold text-white transition hover:text-[#e0b455]"
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedGroup(isExpanded ? null : item.label)
+                          }
+                          aria-expanded={isExpanded}
+                          aria-label={`Toggle ${item.label} submenu`}
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
+                            isExpanded
+                              ? "border-[#c89b3c] bg-[#c89b3c]/20 text-[#e0b455]"
+                              : "border-white/15 bg-white/5 text-white/80 hover:border-white/30"
+                          }`}
+                        >
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-200 ${
+                              isExpanded ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
                       </div>
-                    )}
-                  </div>
-                ))}
+
+                      {isExpanded && item.children && (
+                        <div className="mt-1 space-y-0.5 rounded-2xl border border-white/10 bg-white/[0.05] p-2">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              onClick={() => {
+                                setMobileOpen(false);
+                                setExpandedGroup(null);
+                              }}
+                              className="block rounded-xl px-3 py-2 text-xs font-semibold text-white/85 transition hover:bg-white/10 hover:text-[#e0b455]"
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
+
+              <Link
+                href="/contact"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setExpandedGroup(null);
+                }}
+                className="mt-4 flex w-full items-center justify-center rounded-full bg-[#c89b3c] px-5 py-2.5 text-xs font-black text-[#12180e] shadow-lg transition hover:bg-[#e0b455]"
+              >
+                {t.getQuote}
+              </Link>
+
               <MobileLanguagePills />
             </div>
           )}
