@@ -181,7 +181,7 @@ export function HeroWaveBanner() {
   const labels = TELEMETRY_LABELS[language] ?? TELEMETRY_LABELS.en;
 
   return (
-    <section className="relative -mt-[76px] overflow-hidden bg-[#12180e] pb-24 pt-[108px] text-white sm:pb-36 sm:pt-[132px]">
+    <section className="relative -mt-[64px] overflow-hidden bg-[#12180e] pb-24 pt-[96px] text-white sm:-mt-[76px] sm:pb-36 sm:pt-[132px]">
       {/* Cinema Backdrop + Warm Olive Forest & Antique Brass Radial Glow */}
       <div className="pointer-events-none absolute inset-0">
         {BG_SCENES.map((src, idx) => (

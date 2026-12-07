@@ -59,28 +59,29 @@ export function SiteHeader() {
   return (
     <>
       <div className="border-b border-white/10 bg-[#12180e] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:gap-4 sm:px-6 sm:py-2 sm:text-xs lg:px-8">
-          <div className="flex items-center gap-4">
-            <a
-              href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-1.5 font-bold text-white/90 transition hover:text-[#e0b455]"
-              dir="ltr"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#c89b3c]" />
-              <span>{COMPANY_INFO.phone}</span>
-            </a>
-            <span className="hidden h-3.5 w-px bg-white/15 sm:inline-block" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 text-[10px] min-[380px]:text-[11px] sm:gap-4 sm:px-6 sm:py-2 sm:text-xs lg:px-8">
+          <a
+            href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+            className="inline-flex shrink-0 items-center gap-1 font-bold text-white/90 transition hover:text-[#e0b455]"
+            dir="ltr"
+          >
+            <Phone className="h-3 w-3 text-[#c89b3c] sm:h-3.5 sm:w-3.5" />
+            <span>{COMPANY_INFO.phone}</span>
+          </a>
+
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <a
               href={`mailto:${COMPANY_INFO.email}`}
-              className="hidden items-center gap-1.5 font-semibold text-white/80 transition hover:text-[#e0b455] sm:inline-flex"
+              className="inline-flex min-w-0 items-center gap-1 truncate font-semibold text-white/85 transition hover:text-[#e0b455]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#c89b3c]" />
-              <span>{COMPANY_INFO.email}</span>
+              <Mail className="h-3 w-3 shrink-0 text-[#c89b3c] sm:h-3.5 sm:w-3.5" />
+              <span className="truncate">{COMPANY_INFO.email}</span>
             </a>
-          </div>
-          <div className="hidden items-center gap-2 text-white/75 md:flex">
-            <Clock className="h-3.5 w-3.5 text-[#c89b3c]" />
-            <span>{t.hoursValue}</span>
+            <span className="hidden h-3.5 w-px bg-white/15 md:inline-block" />
+            <div className="hidden items-center gap-1.5 text-white/75 md:flex">
+              <Clock className="h-3.5 w-3.5 text-[#c89b3c]" />
+              <span>{t.hoursValue}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -169,21 +170,25 @@ export function SiteHeader() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Toggle theme"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white/60 text-ink dark:border-white/20 dark:bg-white/10 dark:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 bg-white/60 text-ink sm:h-9 sm:w-9 dark:border-white/20 dark:bg-white/10 dark:text-white"
               >
                 {theme === "light" ? (
-                  <Moon className="h-4 w-4" />
+                  <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 ) : (
-                  <Sun className="h-4 w-4 text-[#e0b455]" />
+                  <Sun className="h-3.5 w-3.5 text-[#e0b455] sm:h-4 sm:w-4" />
                 )}
               </button>
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white/60 text-ink dark:border-white/20 dark:bg-white/10 dark:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 bg-white/60 text-ink sm:h-9 sm:w-9 dark:border-white/20 dark:bg-white/10 dark:text-white"
                 aria-label="Toggle navigation menu"
               >
-                {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                {mobileOpen ? (
+                  <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                ) : (
+                  <Menu className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                )}
               </button>
             </div>
           </div>

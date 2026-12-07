@@ -33,13 +33,13 @@ export function LanguageDropdown({ darkSurface = false }: { darkSurface?: boolea
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={t.controls.switchLanguage}
-        className={`inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-extrabold transition ${
+        className={`inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 text-[11px] font-extrabold transition sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs ${
           darkSurface
-            ? "border-white/20 bg-white/10 text-white hover:border-[#d6a757] hover:bg-[#d6a757] hover:text-[#102116]"
-            : "border-ink/15 bg-surface text-ink hover:border-gold hover:bg-gold hover:text-[#102116] dark:border-white/15 dark:bg-white/10 dark:text-[#f8f1dc] dark:hover:bg-[#d6a757] dark:hover:text-[#102116]"
+            ? "border-white/20 bg-white/10 text-white hover:border-[#c89b3c] hover:bg-[#c89b3c] hover:text-[#12180e]"
+            : "border-ink/15 bg-surface text-ink hover:border-gold hover:bg-gold hover:text-[#12180e] dark:border-white/15 dark:bg-white/10 dark:text-[#f6f4ec] dark:hover:bg-[#c89b3c] dark:hover:text-[#12180e]"
         }`}
       >
-        <Globe className="h-3.5 w-3.5 shrink-0" />
+        <Globe className="hidden h-3.5 w-3.5 shrink-0 min-[400px]:inline-block" />
         <span>
           {currentLang.flag} {currentLang.short}
         </span>
