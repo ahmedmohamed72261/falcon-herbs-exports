@@ -4,6 +4,7 @@ import "./globals.css";
 import { AppPreferencesProvider } from "@/app/providers/AppPreferencesProvider";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SiteFooter } from "@/components/shared/SiteFooter";
+import { NavigationProgress } from "@/components/shared/NavigationProgress";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -48,6 +49,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <AppPreferencesProvider defaultTheme="light" storagePrefix="falcon-herbs-p4">
+          <NavigationProgress />
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
